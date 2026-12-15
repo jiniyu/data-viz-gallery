@@ -16,6 +16,7 @@ plt.rcParams["font.family"] = font_manager.FontProperties(fname=FONT_PATH).get_n
 plt.rcParams["axes.unicode_minus"] = False
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs")
+os.makedirs(OUT, exist_ok=True)
 
 text = (
     "数据可视化 是 将 大量 数据 转化 为 图表 图像 的 技术 "
