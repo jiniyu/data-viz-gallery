@@ -9,7 +9,7 @@
 ├── src/gallery.html            # 汇总页，一览全部图表效果
 ├── figures/                    # 预生成的全部输出图
 ├── docs/                       # 方法说明
-└── requirements.txt
+└── requirements.txt            # 已锁定全部依赖版本
 ```
 
 ## 练习数据 · 查看 / 下载
@@ -18,16 +18,16 @@
 
 > 随仓库附带的数据均已脱敏、合成或来自公开数据集，不含个人身份信息、密钥或隐私内容。字段字典、数据来源与许可见 [`docs/DATA.md`](docs/DATA.md)。
 
-## 运行 / 使用
-
-### 环境准备
+## 环境准备
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 运行步骤
+依赖版本已全部锁定（matplotlib 3.11.2 / numpy 2.5.3 / pandas 3.0.6 / seaborn 0.13.2 / wordcloud 1.9.6 / jieba 0.42.1），在 Python 3.13 / macOS arm64 上逐个实测，10 个脚本均可直接出图。
+
+## 运行步骤
 
 ```bash
 python src/01_line.py       # 逐个运行，输出到 outputs/
@@ -36,7 +36,7 @@ python src/09_wordcloud.py  # 词云需要中文字体，见下方注意事项
 # 浏览器打开 src/gallery.html 查看汇总效果
 ```
 
-> 脚本已把输出目录改为项目内 `outputs/`（相对脚本位置推导），可直接运行。
+> 每个脚本都会自动创建项目内的 `outputs/` 目录（无需手动 mkdir），可直接运行。该目录被 `.gitignore` 排除；`figures/` 里是预生成的示例结果。
 
 ## 结果摘要
 
@@ -44,9 +44,9 @@ python src/09_wordcloud.py  # 词云需要中文字体，见下方注意事项
 
 ## 复现与注意事项
 
-- 词云脚本需要中文字体；缺字时在脚本内指定字体路径（如 `PingFang SC` / `SimHei`）。
-- 脚本输出写入 `outputs/`，该目录已被 `.gitignore` 排除；`figures/` 里是预生成的示例结果。
-- 所有示例数据均为脚本内生成，随机种子固定。
+- 字体：脚本默认使用 macOS 字体 `/System/Library/Fonts/STHeiti Medium.ttc`。非 macOS 环境需把脚本里的 `FONT_PATH` 改成本机中文字体（如 `PingFang SC` / `SimHei`），否则中文显示为方块。
+- 输出写入项目内 `outputs/`，由脚本自动创建，已被 `.gitignore` 排除；`figures/` 是预生成的示例结果。
+- 所有示例数据均为脚本内生成，随机种子固定，同一依赖版本下结果一致。
 
 ## 许可
 
