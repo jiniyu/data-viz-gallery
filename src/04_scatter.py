@@ -15,6 +15,7 @@ plt.rcParams["font.family"] = font_manager.FontProperties(fname=FONT_PATH).get_n
 plt.rcParams["axes.unicode_minus"] = False
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs")
+os.makedirs(OUT, exist_ok=True)
 
 rng = np.random.default_rng(42)
 study_hours = rng.uniform(1, 10, 60)
