@@ -16,6 +16,7 @@ plt.rcParams["font.family"] = font_manager.FontProperties(fname=FONT_PATH).get_n
 plt.rcParams["axes.unicode_minus"] = False
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs")
+os.makedirs(OUT, exist_ok=True)
 
 # ---------- v1：朴素提示词得到的"最小可用"图表 ----------
 fig, ax = plt.subplots(figsize=(6, 3.6))
