@@ -14,6 +14,7 @@ plt.rcParams["font.family"] = font_manager.FontProperties(fname=FONT_PATH).get_n
 plt.rcParams["axes.unicode_minus"] = False
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs")
+os.makedirs(OUT, exist_ok=True)
 
 labels = ["搜索引擎", "直接访问", "社交媒体", "推荐链接", "其他"]
 sizes = [38, 27, 18, 12, 5]
