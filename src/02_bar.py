@@ -15,6 +15,7 @@ plt.rcParams["font.family"] = font_manager.FontProperties(fname=FONT_PATH).get_n
 plt.rcParams["axes.unicode_minus"] = False
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs")
+os.makedirs(OUT, exist_ok=True)
 
 cities = ["北京", "上海", "广州", "成都", "西安", "哈尔滨"]
 rainfall = [62, 112, 198, 95, 58, 41]  # 某月平均降水量 mm
